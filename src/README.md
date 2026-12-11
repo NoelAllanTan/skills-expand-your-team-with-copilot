@@ -8,6 +8,11 @@ A super simple website application that allows students to view and sign up for 
 - Sign up for activities
 - Share activities with friends through WhatsApp, Facebook, X, or a copied link
 
+Activities can optionally have a `difficulty` field set to `Beginner`,
+`Intermediate`, or `Advanced`. Leave it out for activities suitable for all
+levels. The difficulty filter's **All levels** option shows only those
+activities, while **Any difficulty** shows activities regardless of level.
+
 ## Sharing an activity
 
 Use the sharing controls at the bottom of any activity card. Social links open

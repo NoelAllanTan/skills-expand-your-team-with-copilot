@@ -1,0 +1,40 @@
+name: Suggest a website improvement
+description: Request a new feature or a change to how the website works.
+title: "Improvement: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us what you need and why. After submitting, you can assign the issue to Copilot.
+        Please do not include student names, email addresses, passwords, or other private information.
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need and why?
+      description: Describe the problem, who it affects, and where it happens on the website.
+      placeholder: "Example: Students have trouble finding activities that meet on a particular day."
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What change would help?
+      description: Describe your idea or an example of how it might work. If you are unsure, say so and describe what you have tried.
+      placeholder: "Example: Let students choose a day to see matching activities."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How will you know the request is complete?
+      description: List what students or teachers should be able to see or do, including what should happen in special cases.
+      placeholder: "Example: Choosing Tuesday shows Tuesday activities; clearing the choice shows all activities again."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Other information or limits
+      description: Include any deadline, related issue, or behavior that must stay unchanged. Write "None" if there is nothing else.
+    validations:
+      required: true

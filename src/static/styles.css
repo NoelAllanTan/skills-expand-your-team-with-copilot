@@ -203,6 +203,60 @@ section h3 {
   justify-content: center;
 }
 
+.activity-sharing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-light);
+}
+
+.sharing-label {
+  width: 100%;
+  color: var(--text-secondary);
+}
+
+.share-control {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 1px solid var(--primary);
+  border-radius: 4px;
+  background-color: var(--surface);
+  color: var(--primary);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.share-control:hover,
+.share-control:focus-visible {
+  background-color: var(--primary);
+  color: var(--primary-text);
+}
+
+.share-control:focus-visible,
+.sharing-link:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 2px;
+}
+
+.sharing-link {
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+}
+
+.activity-card .sharing-status {
+  width: 100%;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.sharing-status:empty {
+  display: none;
+}
+
 /* Activity Tag */
 .activity-tag {
   position: absolute;

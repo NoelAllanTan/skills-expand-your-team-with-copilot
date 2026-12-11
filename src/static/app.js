@@ -1,4 +1,29 @@
+import { addActivitySharing } from "./sharing.js";
+
 document.addEventListener("DOMContentLoaded", () => {
+  const themeToggle = document.getElementById("theme-toggle");
+
+  function setTheme(isDark) {
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+  }
+
+  try {
+    setTheme(localStorage.getItem("theme") === "dark");
+  } catch (error) {
+    setTheme(false);
+  }
+
+  themeToggle.addEventListener("click", () => {
+    const isDark = document.documentElement.dataset.theme !== "dark";
+    setTheme(isDark);
+    try {
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    } catch (error) {
+      // The toggle still works when browser storage is unavailable.
+    }
+  });
+
   // DOM elements
   const activitiesList = document.getElementById("activities-list");
   const messageDiv = document.getElementById("message");
@@ -39,7 +64,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let allActivities = {};
   let currentFilter = "all";
   let currentDifficulty = "";
-  let searchQuery = "";
+  let searchQuery = new URLSearchParams(window.location.search).get("activity") || "";
+  searchInput.value = searchQuery;
   let currentDay = "";
   let currentTimeRange = "";
 
@@ -607,6 +633,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    addActivitySharing(activityCard, name);
     activitiesList.appendChild(activityCard);
   }
 
